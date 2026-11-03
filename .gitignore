@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+storage/
+logs/
+data/transactions/*
+!data/transactions/.gitkeep
+data/pdfs/*
+!data/pdfs/.gitkeep
+.chainlit/
+.files/
