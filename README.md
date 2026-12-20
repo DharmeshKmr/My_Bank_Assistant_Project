@@ -1,4 +1,4 @@
-# SBI Personalised Banking Chat Assistant
+# Personalised Banking Chat Assistant
 
 Multi-agent (CrewAI) assistant with a Chainlit UI that
 
