@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Custom look for the banking assistant.
+   NOTE: Chainlit's internal class names can change between versions. If a rule
+   stops working, press F12 in the browser, inspect the element, and adjust the
+   selector. Colours come from public/theme.json (CSS variables) - change
+   colours THERE, not here.
+   ========================================================================== */
+
+/* soft aurora glow behind the whole chat */
+body {
+  background-image:
+    radial-gradient(1100px 560px at 8% -12%, hsl(var(--primary) / 0.12), transparent 60%),
+    radial-gradient(900px 500px at 105% 0%, hsl(190 90% 50% / 0.09), transparent 55%);
+  background-attachment: fixed;
+}
+
+/* every message fades up gently */
+@keyframes sbi-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+[data-step-type] { animation: sbi-fade-up .35s ease both; }
+
+/* user message: NO background on the full-width row ... */
+[data-step-type='user_message'],
+[data-step-type='user_message'] > div {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+/* ... and style only the bubble itself (Chainlit draws it with the classes bg-accent + rounded-3xl).
+   If it does not change, press F12, right-click the bubble > Inspect, and put ITS class here. */
+[data-step-type='user_message'] .bg-accent,
+[data-step-type='user_message'] .rounded-3xl {
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(199, 89%, 42%)) !important;
+  border-radius: 1.1rem 1.1rem .3rem 1.1rem !important;   /* less 'capsule', more chat bubble */
+  box-shadow: 0 8px 22px -12px hsl(var(--primary) / .7) !important;
+}
+[data-step-type='user_message'] .bg-accent,
+[data-step-type='user_message'] .bg-accent * {
+  color: #fff !important;
+  background-color: transparent !important;   /* removes any inner highlight behind the text */
+}
+[data-step-type='user_message'] .bg-accent { background: linear-gradient(135deg, hsl(var(--primary)), hsl(199 89% 42%)) !important; }
+
+/* the message box: rounded, glows when focused */
+#message-composer {
+  border-radius: 1.25rem !important;
+  border: 1px solid hsl(var(--border)) !important;
+  box-shadow: 0 10px 30px -18px hsl(var(--primary) / .5);
+  transition: box-shadow .25s ease, border-color .25s ease;
+}
+#message-composer:focus-within {
+  /* focus glow disabled - delete these comment marks to enable it:
+  border-color: hsl(var(--ring)) !important;
+  box-shadow: 0 0 0 3px hsl(var(--ring) / .25), 0 16px 40px -18px hsl(var(--primary) / .65);
+  */
+}
+
+/* starter cards lift on hover */
+#starters button, [id*='starter'] button {
+  border-radius: 1rem !important;
+  border: 1px solid hsl(var(--border)) !important;
+  background: hsl(var(--card)) !important;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+#starters button:hover, [id*='starter'] button:hover {
+  transform: translateY(-3px);
+  border-color: hsl(var(--primary)) !important;
+  box-shadow: 0 14px 30px -16px hsl(var(--primary) / .7);
+}
+
+/* quick-action chips under answers become pills */
+button[id^='action'] {
+  border-radius: 999px !important;
+  border: 1px solid hsl(var(--primary) / .45) !important;
+  background: hsl(var(--primary) / .08) !important;
+  color: hsl(var(--primary)) !important;
+  transition: background .18s ease, transform .18s ease;
+}
+button[id^='action']:hover { background: hsl(var(--primary) / .18) !important; transform: translateY(-1px); }
+
+/* tables inside answers (charges, transactions) look like clean cards */
+table {
+  border-collapse: separate; border-spacing: 0;
+  border: 1px solid hsl(var(--border)); border-radius: .8rem; overflow: hidden;
+  font-size: .92rem;
+}
+th { background: hsl(var(--primary) / .14); text-align: left; padding: .55rem .8rem; }
+td { padding: .5rem .8rem; border-top: 1px solid hsl(var(--border)); }
+tbody tr:nth-child(even) td { background: hsl(var(--muted) / .55); }
+tbody tr:hover td { background: hsl(var(--accent) / .7); }
+
+/* slim scrollbars */
+* { scrollbar-width: thin; scrollbar-color: hsl(var(--primary) / .45) transparent; }
+::selection { background: hsl(var(--primary) / .30); }
+
+/* Enlarge the welcome screen logo (controlled by width, preserving aspect ratio) */
+img[alt="logo"],
+img[src*="/logo"] {
+  width: 360px !important;       /* Increase/decrease this (e.g., 300px - 480px) */
+  max-width: 90vw !important;    /* Keeps it responsive on smaller screens */
+  height: auto !important;       /* Scales height proportionally so it won't stretch */
+  max-height: none !important;   /* Removes Chainlit's default height cap */
+  object-fit: contain;
+}
+
+/* Keep the small top-left navbar logo compact so it doesn't crowd the header */
+header img[alt="logo"],
+header img[src*="/logo"] {
+  width: 160px !important;
+  height: auto !important;
+  max-height: 44px !important;
+}
