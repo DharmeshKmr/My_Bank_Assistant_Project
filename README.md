@@ -3,7 +3,7 @@
 Multi-agent (CrewAI) assistant with a Chainlit UI that
 
 * answers **transaction questions** over 1 lakh+ rows (max / min amount, company-wise spend, dates, balances, account profile…),
-* answers **policy / charges questions** from the SBI PDFs (ATM charges, safe custody, advances, BC channel, privacy, notices, annexures),
+* answers **policy / charges questions** from the bank PDFs (ATM charges, safe custody, advances, BC channel, privacy, notices, annexures),
 * reads **any extra document you attach in the chat** (PDF, DOCX, TXT, MD, Excel/CSV),
 * **masks account numbers** and other PII end-to-end.
 
@@ -25,14 +25,14 @@ Multi-agent (CrewAI) assistant with a Chainlit UI that
 ## Run it (Anaconda Prompt / conda terminal)
 
 ```bat
-cd sbi_banking_assistant
+cd my_banking_assistant
 conda env create -f environment.yml
-conda activate sbi-bank-ai
+conda activate my-bank-ai
 
 copy .env.example .env          (Linux/macOS: cp .env.example .env)
 :: edit .env -> set LLM_MODEL and the matching API key (or use Ollama for a fully local run)
 
-:: 1. put your SBI PDFs in  data\pdfs\
+:: 1. put your bank PDFs in  data\pdfs\
 :: 2. put your statement (.xlsx / .csv) in  data\transactions\      (optional: attach it in the chat instead)
 :: no data yet?  python scripts\make_sample_data.py --rows 150000 --format xlsx
 
@@ -83,7 +83,7 @@ an attached CSV/XLSX that looks like a bank statement replaces the statement for
 | Input | length cap; prompt-injection, "show full account number / unmask", fraud-help requests are refused; PIN/OTP/CVV/passwords stripped; PAN, Aadhaar, card, phone, e-mail, UPI IDs masked before any LLM sees them |
 | Data | account numbers masked at load (`XXXXXXX8901`), UPI refs/IDs masked inside narrations, raw values never kept |
 | Tools | every tool result is masked again and length-capped |
-| Output | PII scrub, agent scaffolding removed, SBI-document disclaimer + source citations on policy answers |
+| Output | PII scrub, agent scaffolding removed, Bank-document disclaimer + source citations on policy answers |
 | Privacy | telemetry disabled (CrewAI, Chroma, HF); local embeddings; per-session uploads wiped; audit log (`logs/audit.jsonl`) holds masked text only; use Ollama for a zero-cloud setup |
 
 ## Files
@@ -108,7 +108,7 @@ scripts/ ingest.py · cli_chat.py · make_sample_data.py        tests/test_core.
 * **Wrong / missing answers from PDFs** – raise `TOP_K`, lower `MIN_SIMILARITY` (0.30), or try `EMBED_MODEL=BAAI/bge-base-en-v1.5`; rebuild with `python scripts\ingest.py --rebuild`.
 * **Scanned / image-only PDFs** (e.g. a web page "printed to PDF" as pictures) are OCR'd automatically via `rapidocr-onnxruntime` (pip only; PyMuPDF+Tesseract is used first if you happen to have it). OCR is slower (a few seconds per page). If it is missing you now get an explicit message telling you to install it.
 * **New PDFs while the app is running** – dropping a file into `data/pdfs/` is picked up on the next question (the first question after that waits while it is embedded).
-* **Attached file ignored?** With an attachment in the chat, policy-style questions go to the Document Analyst, which searches your file first and the official SBI index second.
+* **Attached file ignored?** With an attachment in the chat, policy-style questions go to the Document Analyst, which searches your file first and the official bank index second.
 * **Statement not recognised** – needs a header row containing DATE and WITHDRAWAL/DEPOSIT (or Debit/Credit) columns; other column names can be added to `_ALIASES` in `transactions.py`. Add merchants/categories in `_CATEGORY_RULES`.
 * **Offline embedding model** – download once, then set `EMBED_MODEL` to the local folder path.
 * **pip dependency conflict between crewai and chainlit** – install each with a fresh resolver (`pip install -U crewai chainlit`) or keep them in the same env using `uv pip install -r requirements.txt`.
