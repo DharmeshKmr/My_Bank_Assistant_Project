@@ -17,6 +17,9 @@ openpyxl>=3.1
 python-calamine>=0.2        # optional: faster .xlsx reading for 1 lakh+ rows (auto-used if installed)
 xlsxwriter>=3.1             # only for scripts/make_sample_data.py
 
+# Charts in the chat
+plotly>=5.20
+
 # Misc
 python-dotenv>=1.0
 pydantic>=2.5
