@@ -1,4 +1,4 @@
-name: sbi-bank-ai
+name: my-bank-ai
 channels:
   - conda-forge
 dependencies:
