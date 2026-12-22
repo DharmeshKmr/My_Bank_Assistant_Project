@@ -1,5 +1,6 @@
 # Agents + UI
-crewai>=0.100
+# crewai>=0.100
+crewai[google-genai]>=0.100
 chainlit>=2.0
 
 # RAG
